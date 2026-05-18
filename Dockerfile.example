@@ -1,0 +1,32 @@
+# ⚠️  DELIBERATELY BAD — DO NOT SHIP THIS IMAGE.
+#
+# This file exists to show what NOT to do. It demonstrates roughly six different
+# ways a careless container build fails the rubric:
+#
+#   1. Single-stage build → ships build toolchain (compilers, package manager
+#      caches) into the runtime image. Bloated, larger attack surface.
+#   2. `python:3.11` full base → ~1 GB+ image; rubric requires ≤200 MB.
+#   3. `COPY . .` → copies the entire repo into the image including .git,
+#      tests/, infra/, secrets if anyone ever drops one. Use a tighter COPY
+#      (just the source you need) and a .dockerignore.
+#   4. No `USER` directive → container runs as root. PSS Restricted requires
+#      `runAsNonRoot: true`; even outside K8s, root inside the container is a
+#      privilege-escalation vector.
+#   5. No `HEALTHCHECK` → orchestrators can't tell if the container is alive
+#      vs deadlocked. Liveness/readiness endpoints exist for a reason.
+#   6. No pinned base image tag → `python:3.11` floats. Pin to a digest or at
+#      least a precise version + variant (`python:3.11.9-slim-bookworm`).
+#
+# Reference only — `service/<lang>/Dockerfile` is the real one. Reading
+# this file and the real one side by side is one way to check that the real
+# one actually fixes ALL six issues above.
+
+FROM python:3.11
+
+WORKDIR /app
+
+COPY . .
+
+RUN pip install -r requirements.txt
+
+CMD ["python", "app.py"]

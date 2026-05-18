@@ -1,0 +1,114 @@
+# VALIDATION.md
+
+> Copy this file to `VALIDATION.md` and fill in. **This file MUST land in `git log` BEFORE any patch** to the starter. Empty sections score 0. We grade on whether you actually ran the commands — paste real output, not summary prose.
+
+## 1. Local bring-up
+
+**Command:** `make up`
+**Output:** _(paste the last ~20 lines)_
+
+**Command:** `make migrate`
+**Output:** _(paste output)_
+
+**Endpoint checks:**
+```
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:8080/healthz
+[paste]
+
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:8080/readyz
+[paste]
+
+$ curl -X POST -H "Content-Type: application/json" -d '{"body":"hello"}' localhost:8080/v1/messages
+[paste]
+
+$ curl -s localhost:8080/v1/messages | jq .
+[paste]
+```
+
+**Interpretation:** _(one line — did everything work? any surprises?)_
+
+---
+
+## 2. Test suite
+
+**Command:** `make test`
+**Output:** _(paste the test summary)_
+
+**Interpretation:** _(one line)_
+
+---
+
+## 3. Docker build
+
+**Command:** `make docker-build`
+**Output:** _(paste the final image size + the BUILT tag line)_
+
+**Image size:** _(paste — interpret it. A vanilla python-slim or node-slim base + FastAPI/Express + DB driver tends to land at ~300–350 MB. If you think the starter could have done better, name what you'd change.)_
+
+**Runs-as check:**
+```
+$ docker run --rm -it messages-service:local id
+[paste — what UID does the container actually run as?]
+```
+
+**Interpretation:** _(what does the UID tell you?)_
+
+---
+
+## 4. Terraform validate
+
+**Command:** `make validate` (from repo root)
+**Output:** _(paste the success line for fmt + validate)_
+
+```
+$ cd infra && terraform fmt -check -recursive
+[paste]
+
+$ cd infra && terraform init -backend=false && terraform validate
+[paste — Success! The configuration is valid.]
+
+$ cd infra && tflint --recursive
+[paste — issues count]
+```
+
+**Interpretation:** _(one line — did anything surprise you in tflint?)_
+
+---
+
+## 5. CI workflow (read, not run)
+
+You don't need to push to your fork to fill this in — but reading every job's YAML end to end is required.
+
+For each job (`lint-test`, `docker-build`, `ecr-push`, `gitleaks-scan`, `terraform-validate`):
+
+- **What it does:** _(one sentence)_
+- **What credentials it uses:** _(OIDC / GITHUB_TOKEN / none — exactly which)_
+- **What would make it fail:** _(one sentence)_
+
+---
+
+## 6. IAM and secrets cross-check
+
+**The OIDC trust policy `sub` claim** is at `infra/iam.tf:[line]`. Its value is:
+```
+[paste the exact rendered shape]
+```
+**Interpretation:** _(does it match "branch-pinned" per the rubric? if not, that's a catch — document in `JUDGEMENT.md`.)_
+
+**The deploy policy** is at `infra/iam.tf:[line]`. List every `Action` with `Resource = "*"` here:
+```
+[paste each Sid that has a "*" resource — explain why each one is unavoidable, or flag as a catch]
+```
+
+**Hardcoded credentials check:**
+```
+$ git grep -nE '(password|secret|api[-_]?key|token).*=.*["\x27][^"\x27]{8,}' \
+    -- ':!*.md' ':!.gitleaks.toml'
+[paste — any hit needs an explanation]
+```
+
+---
+
+## 7. Bring-up issues (if any)
+
+_(File anything the starter didn't do cleanly on your machine — port conflicts, AWS provider hallucinations, etc. The starter should build cleanly on macOS/Linux Docker; if it doesn't, that itself is signal.)_

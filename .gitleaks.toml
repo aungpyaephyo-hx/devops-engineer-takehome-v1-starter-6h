@@ -1,0 +1,12 @@
+title = "devops-eng-id v1 6h gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local-dev placeholders and template paths"
+paths = [
+  '''docker-compose\.yml''',
+  '''README\.md''',
+  '''^infra/.*\.tf$''',
+]

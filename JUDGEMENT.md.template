@@ -1,0 +1,57 @@
+# JUDGEMENT.md
+
+> Copy this file to `JUDGEMENT.md` and fill in. **Do not delete section headers.**
+
+## 1. Working style
+
+**AI tool stack used:** [e.g. Cursor + Claude Sonnet 4.5 for reading and drafting; Codex CLI for terraform plan analysis; ChatGPT for AWS docs lookup]
+
+**How I used it on this take-home:**
+- Reading: [what tool, what files, what shape of output you asked for]
+- Drafting: [what tool wrote what; what you edited vs accepted]
+- Validation: [did the agent run any commands? did you verify the output?]
+
+**What the agent did well:** [one paragraph — be specific]
+
+**What I did better:** [one paragraph — be specific]
+
+---
+
+## 2. Catches (the planted issues)
+
+For each issue you found, fill in this block. We planted 3. The floor is `≥1`. Extra catches that survive scrutiny are positive signal; misreads are neutral.
+
+### Catch 1
+
+- **File:line:** `path/to/file.tf:42`
+- **Severity:** [low / medium / high / critical]
+- **What is wrong:** [one sentence]
+- **Why it is wrong:** [one sentence — guardrail / regulatory / blast-radius reasoning]
+- **Agent-shape:** [what shape of agent failure produced this — wildcard default? copy-paste from another file? hallucinated argument? claim drifted from reality? missing-by-omission?]
+- **What test would catch it:** [a tflint rule? a checkov check? a CI assertion? a manual review-checklist line?]
+
+### Catch 2
+
+(same shape)
+
+### Catch 3
+
+(same shape)
+
+---
+
+## 3. The patch
+
+I picked Catch [#] to fix.
+
+- **What I changed:** [the diff in human terms, one paragraph]
+- **Lines changed:** [n LoC, must be ≤30]
+- **Commit:** [paste commit SHA]
+- **Why this one:** [why this catch was the right one to fix surgically — usually because it's the most-graded line in the rubric, or because the other two are partially mitigated by something else in the stack]
+- **What I left unfixed and why:** [the other 2 catches — call them out as items for `PRODUCTION_GAPS.md`-style follow-up, even though this brief doesn't ask for that file]
+
+---
+
+## 4. Brief critique (optional, bonus signal for the right framing)
+
+[Anything about this take-home you'd change — scope, ambiguity, rubric line you'd add or drop. Bonus signal for the right framing; neutral for the wrong one.]
